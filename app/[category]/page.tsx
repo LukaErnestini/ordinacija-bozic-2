@@ -5,20 +5,53 @@ import { Metadata } from "next";
 
 const BASE_URL = "https://ordinacijabozic.si";
 
+/**
+ * Search-result title/description overrides, keyed by category slug.
+ *
+ * The CMS `title` is written in capitals for the on-page heading, which reads
+ * badly in search results. The visible <h1> is unaffected; it still renders
+ * `sc.title`.
+ *
+ * TODO: move into the Tina schema as optional `seoTitle` / `seoDescription`.
+ */
+const SEO_OVERRIDES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  ortodontija: {
+    title: "Ortodont Sežana in Portorož – Invisalign in Spark",
+    description:
+      "Specialistična ortodontija za otroke in odrasle. Nevidni aparati Invisalign in Spark, fiksni in snemni aparati ter nebni ekspander za širjenje čeljusti.",
+  },
+  protetika: {
+    title: "Zobni implantati in protetika – Sežana, Portorož",
+    description:
+      "Nadomeščanje izgubljenih zob z implantati, kronami, mostički in luskami. Specialist stomatološke protetike z 30-letnimi izkušnjami.",
+  },
+  "splosno-zobozdravstvo": {
+    title: "Splošno zobozdravstvo – pregledi, plombe, beljenje zob",
+    description:
+      "Preventivni stomatološki pregledi, bele zalivke, parodontologija, koreninsko zdravljenje, beljenje zob in dentalna radiologija.",
+  },
+};
+
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string[] }> }
 ): Promise<Metadata> {
   const { category } = await params;
+  const slug = String(category);
+  const override = SEO_OVERRIDES[slug];
   try {
     const data = await client.queries.serviceCategory({
       relativePath: `${category}.mdx`,
     });
     const sc = data.data.serviceCategory;
-    const title = sc.title
-      ? `${sc.title} | Ordinacija Božič`
-      : "Storitve | Ordinacija Božič";
+    const title =
+      override?.title ??
+      (sc.title ? `${sc.title} | Ordinacija Božič` : "Storitve | Ordinacija Božič");
     const description =
-      sc.shortDescription ||
+      override?.description ??
+      sc.shortDescription ??
       `${sc.title ?? "Storitve"} – zobozdravstvene storitve ordinacije Božič.`;
     const imageUrl = sc.icon
       ? (sc.icon.startsWith("http") ? sc.icon : `${BASE_URL}${sc.icon}`)
@@ -49,8 +82,11 @@ export async function generateMetadata(
       },
     };
   } catch {
+    // CMS unreachable at build time — still serve the curated metadata if we
+    // have an override for this slug, rather than a generic fallback.
     return {
-      title: "Storitve | Ordinacija Božič",
+      title: override?.title ?? "Storitve | Ordinacija Božič",
+      ...(override?.description ? { description: override.description } : {}),
       alternates: { canonical: `/${category}` },
     };
   }
