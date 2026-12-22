@@ -577,6 +577,17 @@ export default function ClientHomePage({
               </span>
             </Link>
           </div>
+
+          {/* Internal link so visitors and crawlers can find the page. */}
+          <p className="mt-6 text-white/85 text-sm">
+            Ste novi pri nas?{" "}
+            <Link
+              href="/novi-pacienti"
+              className="underline underline-offset-4 font-semibold hover:text-white transition-colors"
+            >
+              Preberite, kako poteka naročanje novih pacientov
+            </Link>
+          </p>
         </div>
       </section>
     </div>
