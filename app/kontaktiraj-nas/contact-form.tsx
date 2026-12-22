@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useActionState } from "react";
 import { submitContactForm } from "./actions";
 import Turnstile, { BoundTurnstileObject } from "react-turnstile";
+import { trackLeadSubmission } from "@/lib/analytics";
 
 interface FormState {
   success: boolean;
@@ -50,6 +51,18 @@ export default function ContactForm(props: ContactFormProps) {
   const [gdprConsent, setGdprConsent] = useState(false);
   const turnstileRef = useRef<BoundTurnstileObject | null>(null);
 
+  // What the visitor chose on the submission we are waiting on. Captured at
+  // submit time because the server action's return value doesn't carry it.
+  const submittedMetaRef = useRef<{
+    location: string;
+    contact_method: string;
+  }>({ location: "", contact_method: "" });
+
+  // Guards against sending the lead event twice for one enquiry: the effect
+  // below re-runs on any state change, and React StrictMode double-invokes
+  // effects in development.
+  const leadEventSentRef = useRef(false);
+
   useEffect(() => {
     if (!state.message) {
       return;
@@ -59,6 +72,28 @@ export default function ContactForm(props: ContactFormProps) {
     turnstileRef.current?.reset();
   }, [state]);
 
+  /**
+   * Fire the GA4 `generate_lead` event — but only once the SERVER has
+   * confirmed the message was actually sent.
+   *
+   * This deliberately does not live in handleSubmit. Submissions fail:
+   * Turnstile can reject, Resend can be down, validation can bounce. Firing on
+   * click would recreate the problem we are fixing, where the account counts
+   * intent as though it were an enquiry.
+   */
+  useEffect(() => {
+    if (!state.success || leadEventSentRef.current) {
+      return;
+    }
+    leadEventSentRef.current = true;
+
+    trackLeadSubmission({
+      form: "kontaktiraj-nas",
+      location: submittedMetaRef.current.location,
+      contact_method: submittedMetaRef.current.contact_method,
+    });
+  }, [state.success]);
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!turnstileToken) {
@@ -67,6 +102,11 @@ export default function ContactForm(props: ContactFormProps) {
     const formData = new FormData(e.currentTarget);
     formData.append("cf-turnstile-response", turnstileToken);
     formData.append("selectedMessages", JSON.stringify(selectedMessages));
+
+    submittedMetaRef.current = {
+      location: String(formData.get("location") ?? ""),
+      contact_method: contactMethod,
+    };
 
     startTransition(() => {
       formAction(formData);
