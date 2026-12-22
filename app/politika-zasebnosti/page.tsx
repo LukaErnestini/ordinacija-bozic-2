@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 // Last updated when the policy text was meaningfully changed.
 // Update this when you change the policy wording.
-const LAST_UPDATED = "8. junij 2026";
+const LAST_UPDATED = "22. december 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -87,6 +87,10 @@ export default function PrivacyPolicyPage() {
               približna geografska lokacija na ravni mesta ali regije);
             </li>
             <li>
+              vašo uporabo spletne strani (npr. klik na telefonsko številko ali
+              oddaja kontaktnega obrazca, brez vsebine sporočila);
+            </li>
+            <li>
               skrajšan IP-naslov (Google IP anonimiziramo, preden je shranjen).
             </li>
           </ul>
@@ -118,7 +122,8 @@ export default function PrivacyPolicyPage() {
               <strong>Analitika (Google Analytics):</strong> pravna podlaga je
               vaše izrecno soglasje (čl. 6(1)(a) GDPR), ki ga lahko kadarkoli
               prekličete. Namen je razumevanje, kako obiskovalci uporabljajo
-              spletno stran, da jo lahko izboljšamo.
+              spletno stran, da jo lahko izboljšamo, in merjenje učinkovitosti
+              naših oglasov v storitvi Google Ads.
             </li>
             <li>
               <strong>Kontaktni obrazec:</strong> pravna podlaga je izvedba
@@ -147,7 +152,7 @@ export default function PrivacyPolicyPage() {
               <strong>Analitični piškotki (Google Analytics):</strong>{" "}
               <code>_ga</code> in <code>_ga_*</code>. Nastavijo se le, če podate
               soglasje. Veljavnost: do 2 leti. Namen: razumevanje uporabe
-              spletne strani.
+              spletne strani in merjenje učinkovitosti naših oglasov.
             </li>
           </ul>
           <p>
@@ -165,7 +170,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li>
               <strong>Google Ireland Limited / Google LLC</strong> — Google
-              Analytics 4. Podatki se lahko prenesejo izven EU (v ZDA) na podlagi
+              Analytics 4 in Google Ads. Podatki se lahko prenesejo izven EU (v ZDA) na podlagi
               EU-US Data Privacy Framework. Več:{" "}
               <a
                 href="https://policies.google.com/privacy"

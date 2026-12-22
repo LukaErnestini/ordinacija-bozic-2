@@ -118,8 +118,8 @@ function CookieBanner({
               id="cookie-banner-desc"
               className="text-sm text-gray-600 leading-relaxed"
             >
-              Za izboljšanje spletne strani uporabljamo Google Analytics. Ti
-              piškotki zbirajo anonimne podatke o obiskih (število obiskovalcev,
+              Za izboljšanje spletne strani in merjenje učinkovitosti naših
+              oglasov uporabljamo Google Analytics. Ti piškotki zbirajo anonimne podatke o obiskih (število obiskovalcev,
               najbolj obiskane strani, vir prometa). Brez vašega soglasja jih
               ne nastavimo. Več si lahko preberete v naši{" "}
               <Link
