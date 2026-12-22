@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ClientCategoryPage from "./client-page";
 import { Metadata } from "next";
 
-const BASE_URL = "https://www.ordinacijabozic.si";
+const BASE_URL = "https://ordinacijabozic.si";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ category: string[] }> }

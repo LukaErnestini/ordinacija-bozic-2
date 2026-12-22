@@ -1,7 +1,7 @@
 import client from "@/tina/__generated__/client";
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://www.ordinacijabozic.si";
+const BASE_URL = "https://ordinacijabozic.si";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

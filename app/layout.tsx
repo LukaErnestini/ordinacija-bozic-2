@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: global.siteTitle,
     description: global.siteDescription,
-    metadataBase: new URL('https://www.ordinacijabozic.si'),
+    metadataBase: new URL('https://ordinacijabozic.si'),
     alternates: {
       canonical: '/',
     },

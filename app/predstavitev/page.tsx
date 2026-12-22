@@ -2,7 +2,7 @@ import client from "@/tina/__generated__/client";
 import ClientAboutUsPage from "./client-page";
 import { Metadata } from "next";
 
-const BASE_URL = "https://www.ordinacijabozic.si";
+const BASE_URL = "https://ordinacijabozic.si";
 
 export async function generateMetadata(): Promise<Metadata> {
   // Fixed SEO-friendly title; CMS `about.title` ("SZO Božič") would otherwise

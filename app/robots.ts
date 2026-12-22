@@ -5,6 +5,6 @@ export default function robots() {
       allow: '/',
       disallow: '/admin/',
     },
-    sitemap: 'https://www.ordinacijabozic.si/sitemap.xml',
+    sitemap: 'https://ordinacijabozic.si/sitemap.xml',
   }
 } 

@@ -1,4 +1,4 @@
-const SITE_URL = "https://www.ordinacijabozic.si";
+const SITE_URL = "https://ordinacijabozic.si";
 
 export interface StructuredAddress {
   street?: string | null;

@@ -14,11 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: "https://www.ordinacijabozic.si/ordinacija-portoroz",
+      url: "https://ordinacijabozic.si/ordinacija-portoroz",
       type: "website",
       images: [
         {
-          url: "https://www.ordinacijabozic.si/558D0AEA-870E-42C1-AFE3-72A175C74CAC.jpg",
+          url: "https://ordinacijabozic.si/558D0AEA-870E-42C1-AFE3-72A175C74CAC.jpg",
           width: 1200,
           height: 630,
           alt: "Ordinacija Božič – Portorož",

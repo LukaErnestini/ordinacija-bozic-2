@@ -4,3 +4,24 @@
 
 [build.environment]
   NODE_OPTIONS = "--max-old-space-size=4096"
+
+# Canonical host: https://ordinacijabozic.si (no www).
+# Keep the primary domain in the Netlify UI set to the same host. If it is ever
+# switched to www, these rules will conflict with it, so change both together.
+[[redirects]]
+  from = "http://www.ordinacijabozic.si/*"
+  to = "https://ordinacijabozic.si/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.ordinacijabozic.si/*"
+  to = "https://ordinacijabozic.si/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ordinacijabozic.si/*"
+  to = "https://ordinacijabozic.si/:splat"
+  status = 301
+  force = true

@@ -2,7 +2,7 @@ import client from "@/tina/__generated__/client";
 import ClientPredstavitevPage from "./client-page";
 import { Metadata } from "next";
 
-const BASE_URL = "https://www.ordinacijabozic.si";
+const BASE_URL = "https://ordinacijabozic.si";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string[] }> }

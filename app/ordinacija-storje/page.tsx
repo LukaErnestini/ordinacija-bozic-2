@@ -14,11 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: "https://www.ordinacijabozic.si/ordinacija-storje",
+      url: "https://ordinacijabozic.si/ordinacija-storje",
       type: "website",
       images: [
         {
-          url: "https://www.ordinacijabozic.si/a.jpg",
+          url: "https://ordinacijabozic.si/a.jpg",
           width: 1200,
           height: 630,
           alt: "Ordinacija Božič – Štorje",

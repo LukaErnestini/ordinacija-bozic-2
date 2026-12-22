@@ -73,9 +73,9 @@ test("buildDentalClinicSchema derives clinic schema from Tina content without re
 
   assert.equal(schema["@context"], "https://schema.org");
   assert.equal(schema["@type"], "DentalClinic");
-  assert.equal(schema["@id"], "https://www.ordinacijabozic.si/#clinic");
-  assert.equal(schema.logo, "https://www.ordinacijabozic.si/logo2_crn.png");
-  assert.equal(schema.image, "https://www.ordinacijabozic.si/logo2_crn.png");
+  assert.equal(schema["@id"], "https://ordinacijabozic.si/#clinic");
+  assert.equal(schema.logo, "https://ordinacijabozic.si/logo2_crn.png");
+  assert.equal(schema.image, "https://ordinacijabozic.si/logo2_crn.png");
   assert.equal(schema.medicalSpecialty, "Dentistry");
   assert.equal(schema.priceRange, "€€");
   assert.equal(schema.email, "szo.infos@gmail.com");
