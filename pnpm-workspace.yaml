@@ -1,4 +1,9 @@
 allowBuilds:
   better-sqlite3: true
+  # core-js's postinstall script only prints a funding message — no build
+  # output is needed, so it is explicitly declined. It must be declared one
+  # way or the other: pnpm 11 exits non-zero on undecided build scripts,
+  # which breaks the dependency check that `pnpm dev` runs before starting.
+  core-js: false
   esbuild: true
   sharp: true
