@@ -1,6 +1,8 @@
 import client from "@/tina/__generated__/client";
 import { notFound } from "next/navigation";
 import ClientCategoryPage from "./client-page";
+import FaqSection from "@/components/faq-section";
+import { FAQ_BY_CATEGORY } from "../faq-data";
 import { Metadata } from "next";
 
 const BASE_URL = "https://ordinacijabozic.si";
@@ -94,6 +96,7 @@ export async function generateMetadata(
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string[] }> }) {
   const { category } = await params;
+  const slug = String(category);
 
   try {
     const serviceCategoryQuery = await client.queries.serviceCategory({
@@ -159,6 +162,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           serviceCategoryQuery={serviceCategoryQuery}
           servicesConnection={servicesConnection}
         ></ClientCategoryPage>
+        <FaqSection items={FAQ_BY_CATEGORY[slug] ?? []} />
       </>
     );
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
