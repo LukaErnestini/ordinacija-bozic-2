@@ -154,7 +154,7 @@ export default function ClientObvestilaPage(
                       </div>
 
                       {/* Expandable Content */}
-                      {!!optionalAlertText.children.length && (
+                      {!!optionalAlertText?.children.length && (
                         <div className="border-t border-gray-100 pt-6">
                           <button
                             onClick={() => toggleNotice(id)}
